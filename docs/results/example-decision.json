@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.12,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-form-incident-date",
+    "ev-policy-coverage",
+    "ev-policy-validity",
+    "C-01",
+    "ev-image-01",
+    "ev-form-description",
+    "ev-pdf-estimate-amount",
+    "ev-policy-deductible",
+    "C-05"
+  ],
+  "confidence": 0.9,
+  "needs_human_review": false,
+  "status": "ok",
+  "explanation": "Collision damage is covered and the incident date is inside the policy period. [ev-form-incident-type, ev-form-incident-date, ev-policy-coverage, ev-policy-validity, C-01] The photos show damage consistent with the declared event. [ev-image-01, ev-form-description, C-01] Eligible amount = estimate 1850 EUR - deductible 300 EUR = 1550 EUR. [ev-pdf-estimate-amount, ev-policy-deductible, C-05]"
+}

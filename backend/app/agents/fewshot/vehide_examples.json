@@ -1,0 +1,50 @@
+[
+  {
+    "name": "06012020_110605image326115.jpg",
+    "path": "image/image/06012020_110605image326115.jpg",
+    "split": "train",
+    "label": {
+      "damage": true,
+      "damage_types": [
+        "scratch"
+      ],
+      "severity": "minor"
+    }
+  },
+  {
+    "name": "31012020_101621image368083.jpg",
+    "path": "image/image/31012020_101621image368083.jpg",
+    "split": "train",
+    "label": {
+      "damage": true,
+      "damage_types": [
+        "dent"
+      ],
+      "severity": "moderate"
+    }
+  },
+  {
+    "name": "06012020_144911image206208.jpg",
+    "path": "image/image/06012020_144911image206208.jpg",
+    "split": "train",
+    "label": {
+      "damage": true,
+      "damage_types": [
+        "broken glass"
+      ],
+      "severity": "moderate"
+    }
+  },
+  {
+    "name": "21012020_151800image740392.jpg",
+    "path": "image/image/21012020_151800image740392.jpg",
+    "split": "train",
+    "label": {
+      "damage": true,
+      "damage_types": [
+        "missing part"
+      ],
+      "severity": "severe"
+    }
+  }
+]

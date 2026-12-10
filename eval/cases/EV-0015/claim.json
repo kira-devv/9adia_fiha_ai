@@ -1,0 +1,16 @@
+{
+  "case_id": "EV-0015",
+  "scenario": "theft",
+  "form": {
+    "policy_id": "POL-EV-0015",
+    "incident_date": "2026-02-27",
+    "incident_type": "theft",
+    "description": "Vehicle theft from a parking garage.",
+    "claimed_amount_eur": 2900,
+    "language": "en"
+  },
+  "attachments": [
+    "estimate.txt"
+  ],
+  "prior_claim": false
+}

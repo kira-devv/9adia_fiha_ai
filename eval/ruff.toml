@@ -1,0 +1,9 @@
+# eval/ follows the backend lint rules (same command from any folder)
+extend = "../backend/pyproject.toml"
+
+[lint.isort]
+known-first-party = ["app"]
+known-local-folder = ["metrics", "perturb", "gen_cases", "judge", "report", "run_eval"]
+
+[lint.per-file-ignores]
+"*.py" = ["E402"]  # the scripts put eval/ and backend/ on sys.path before importing

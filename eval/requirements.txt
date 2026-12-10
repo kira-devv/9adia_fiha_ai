@@ -1,0 +1,4 @@
+# Evaluation-only dependencies (never in the backend image): dataset download and the tabular fraud model.
+kaggle>=1.7
+scikit-learn>=1.6
+lightgbm>=4.5

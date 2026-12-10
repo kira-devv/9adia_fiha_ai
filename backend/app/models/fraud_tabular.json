@@ -1,0 +1,141 @@
+{
+  "model": "logistic_regression",
+  "version": "2026-12-10",
+  "dataset": "Kaggle shivamb/vehicle-claim-fraud-detection (fraud_oracle.csv), licence CC0",
+  "population": "US vehicle claims 1994-1996 (Oracle sample data), fraud rate 0.060; not VeriClaim's population",
+  "features": [
+    "Days_Policy_Accident",
+    "Days_Policy_Claim",
+    "PastNumberOfClaims",
+    "BasePolicy",
+    "DayOfWeek",
+    "DayOfWeekClaimed",
+    "ClaimDelay",
+    "Deductible"
+  ],
+  "categorical": {
+    "Days_Policy_Accident": [
+      "none",
+      "1 to 7",
+      "8 to 15",
+      "15 to 30",
+      "more than 30"
+    ],
+    "Days_Policy_Claim": [
+      "none",
+      "1 to 7",
+      "8 to 15",
+      "15 to 30",
+      "more than 30"
+    ],
+    "PastNumberOfClaims": [
+      "none",
+      "1",
+      "2 to 4",
+      "more than 4"
+    ],
+    "BasePolicy": [
+      "Collision",
+      "All Perils",
+      "Liability"
+    ],
+    "DayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "DayOfWeekClaimed": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "ClaimDelay": [
+      "same week",
+      "1 to 2 weeks",
+      "3 to 4 weeks",
+      "more than 4 weeks"
+    ]
+  },
+  "numeric": {
+    "Deductible": [
+      300.0,
+      700.0
+    ]
+  },
+  "intercept": 0.293868,
+  "coefficients": {
+    "Days_Policy_Accident=1 to 7": -0.236304,
+    "Days_Policy_Accident=8 to 15": -0.104685,
+    "Days_Policy_Accident=15 to 30": 0.000115,
+    "Days_Policy_Accident=more than 30": -0.447877,
+    "Days_Policy_Claim=1 to 7": 0.0,
+    "Days_Policy_Claim=8 to 15": -0.037552,
+    "Days_Policy_Claim=15 to 30": 0.02397,
+    "Days_Policy_Claim=more than 30": 0.096115,
+    "PastNumberOfClaims=1": -0.237342,
+    "PastNumberOfClaims=2 to 4": -0.115068,
+    "PastNumberOfClaims=more than 4": -0.353546,
+    "BasePolicy=All Perils": 0.394478,
+    "BasePolicy=Liability": -2.288503,
+    "DayOfWeek=Tuesday": -0.133654,
+    "DayOfWeek=Wednesday": -0.228613,
+    "DayOfWeek=Thursday": -0.242575,
+    "DayOfWeek=Friday": -0.259641,
+    "DayOfWeek=Saturday": -0.104105,
+    "DayOfWeek=Sunday": 0.018632,
+    "DayOfWeekClaimed=Tuesday": 0.066383,
+    "DayOfWeekClaimed=Wednesday": 0.208656,
+    "DayOfWeekClaimed=Thursday": 0.08036,
+    "DayOfWeekClaimed=Friday": 0.351556,
+    "DayOfWeekClaimed=Saturday": 0.024712,
+    "DayOfWeekClaimed=Sunday": -0.145879,
+    "ClaimDelay=1 to 2 weeks": 0.365917,
+    "ClaimDelay=3 to 4 weeks": 0.306689,
+    "ClaimDelay=more than 4 weeks": 0.167972,
+    "Deductible": 0.593635
+  },
+  "threshold": 0.5246,
+  "threshold_rule": "max F1 on the validation split",
+  "threshold_high": 0.6678,
+  "threshold_high_rule": "flags the top 10 % of validation scores (tabular_model_high)",
+  "test_metrics": {
+    "test_pr_auc": 0.1008,
+    "test_roc_auc": 0.6836,
+    "test_at_threshold": {
+      "threshold": 0.5246,
+      "precision": 0.0922,
+      "recall": 0.7243,
+      "f1": 0.1636,
+      "flagged_rate": 0.4711,
+      "confusion": {
+        "tp": 134,
+        "fp": 1319,
+        "fn": 51,
+        "tn": 1580
+      }
+    },
+    "test_at_top_decile": {
+      "threshold": 0.6678,
+      "precision": 0.0984,
+      "recall": 0.1622,
+      "f1": 0.1224,
+      "flagged_rate": 0.0989,
+      "confusion": {
+        "tp": 30,
+        "fp": 275,
+        "fn": 155,
+        "tn": 2624
+      }
+    }
+  },
+  "test_prevalence": 0.06,
+  "trained_with": "eval/fraud_tabular.py"
+}

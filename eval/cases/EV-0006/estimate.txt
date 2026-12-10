@@ -1,0 +1,6 @@
+SYNTHETIC DOCUMENT - REPAIR ESTIMATE
+Reference: DEV-0006
+Vehicle: fictional model VC-01
+Zone: front left door
+Total amount: 3400 EUR
+Estimate date: 2026-05-04

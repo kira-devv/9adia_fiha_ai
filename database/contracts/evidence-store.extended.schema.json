@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VeriClaim EvidenceStore (kit schema + VeriClaim extensions)",
+  "description": "Superset of evidence-store.schema.json. Every store valid here keeps the kit's required fields and enums, plus: source_type 'history' (prior claims read from our own DB) and 'model' (ev-risk-tabular, only when the tabular model is in the score), per-evidence agent/file_id/mock/status, fraud risk_level/signal_details/note/tabular, and store-level status/errors/rejections. See docs/DECISIONS.md.",
+  "type": "object",
+  "required": ["claim_id", "domain", "evidences", "fraud", "consistency"],
+  "properties": {
+    "claim_id": { "type": "string" },
+    "domain": { "type": "string", "enum": ["auto"] },
+    "evidences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "source_type", "claim", "confidence"],
+        "properties": {
+          "evidence_id": { "type": "string", "pattern": "^ev-[a-z0-9-]+$" },
+          "source_type": { "type": "string", "enum": ["form", "image", "pdf", "audio", "contract", "history", "model"] },
+          "source_ref": { "type": "string" },
+          "claim": { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "attributes": { "type": "object" },
+          "agent": { "type": "string" },
+          "file_id": { "type": ["string", "null"] },
+          "mock": { "type": "boolean" },
+          "status": { "type": "string", "enum": ["ok", "low_quality", "extraction_failed"] }
+        }
+      }
+    },
+    "fraud": {
+      "type": "object",
+      "required": ["score", "signals"],
+      "properties": {
+        "score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "signals": { "type": "array", "items": { "type": "string" } },
+        "risk_level": { "type": "string", "enum": ["low", "medium", "high", "unknown"] },
+        "signal_details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["signal_id", "weight", "description", "evidence_ids"],
+            "properties": {
+              "signal_id": { "type": "string" },
+              "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+              "description": { "type": "string" },
+              "evidence_ids": { "type": "array", "items": { "type": "string", "pattern": "^ev-[a-z0-9-]+$" } }
+            }
+          }
+        },
+        "note": { "type": "string" },
+        "tabular": {
+          "description": "Tabular fraud model output: information only unless FRAUD_TABULAR_IN_SCORE=true",
+          "type": ["object", "null"],
+          "properties": {
+            "score": { "type": "number", "minimum": 0, "maximum": 1 },
+            "high": { "type": "boolean" },
+            "threshold_high": { "type": "number" },
+            "features": { "type": "object" },
+            "model": { "type": "string" },
+            "note": { "type": "string" }
+          }
+        }
+      }
+    },
+    "consistency": {
+      "type": "object",
+      "required": ["status", "issues"],
+      "properties": {
+        "status": { "type": "string", "enum": ["consistent", "ambiguous", "inconsistent"] },
+        "issues": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "invalid_input", "low_quality", "extraction_failed", "citation_invalid", "needs_human_review"]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "stage", "message"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": ["invalid_input", "out_of_domain", "low_quality", "extraction_failed", "citation_invalid",
+                     "needs_human_review", "llm_unavailable"]
+          },
+          "stage": { "type": "string" },
+          "message": { "type": "string" },
+          "file_id": { "type": ["string", "null"] },
+          "evidence_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "rejections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "attempt", "output", "errors", "ts"],
+        "properties": {
+          "stage": { "type": "string" },
+          "attempt": { "type": "integer", "minimum": 1 },
+          "errors": { "type": "array", "items": { "type": "string" } },
+          "ts": { "type": "string" }
+        }
+      }
+    }
+  }
+}

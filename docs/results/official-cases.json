@@ -1,0 +1,130 @@
+{
+  "llm_mode": "mock",
+  "cases": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "decision": "covered",
+      "route": "automatic",
+      "fraud_score": 0.12,
+      "fraud_risk": "low",
+      "fraud_signals": [],
+      "eligible_amount_eur": 1550.0,
+      "citations": [
+        "ev-form-incident-type",
+        "ev-form-incident-date",
+        "ev-policy-coverage",
+        "ev-policy-validity",
+        "C-01",
+        "ev-image-01",
+        "ev-form-description",
+        "ev-pdf-estimate-amount",
+        "ev-policy-deductible",
+        "C-05"
+      ],
+      "confidence": 0.9,
+      "needs_human_review": false,
+      "status": "ok",
+      "explanation": "Collision damage is covered and the incident date is inside the policy period. [ev-form-incident-type, ev-form-incident-date, ev-policy-coverage, ev-policy-validity, C-01] The photos show damage consistent with the declared event. [ev-image-01, ev-form-description, C-01] Eligible amount = estimate 1850 EUR - deductible 300 EUR = 1550 EUR. [ev-pdf-estimate-amount, ev-policy-deductible, C-05]",
+      "checks": {
+        "decision": true,
+        "route": true,
+        "risk": true,
+        "citations": true
+      },
+      "latency_ms": 65,
+      "cost_usd": 0.0
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_score": 0.12,
+      "fraud_risk": "unknown",
+      "fraud_signals": [],
+      "eligible_amount_eur": null,
+      "citations": [
+        "ev-form-claimed-amount",
+        "ev-form-description",
+        "C-03",
+        "ev-image-01"
+      ],
+      "confidence": 0.5,
+      "needs_human_review": true,
+      "status": "invalid_input",
+      "explanation": "No usable repair estimate was provided, so the amount cannot be verified. [ev-form-claimed-amount, ev-form-description, C-03] The submitted photos show no visible damage. [ev-image-01, C-03]",
+      "checks": {
+        "decision": true,
+        "route": true,
+        "risk": true,
+        "citations": true
+      },
+      "latency_ms": 62,
+      "cost_usd": 0.0
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_score": 0.7712,
+      "fraud_risk": "high",
+      "fraud_signals": [
+        "estimate_before_incident",
+        "amount_mismatch",
+        "severity_amount_mismatch"
+      ],
+      "eligible_amount_eur": null,
+      "citations": [
+        "ev-form-incident-type",
+        "ev-form-incident-date",
+        "ev-policy-coverage",
+        "ev-policy-validity",
+        "C-01",
+        "ev-pdf-estimate-date",
+        "ev-form-claimed-amount",
+        "ev-pdf-estimate-amount",
+        "ev-image-01",
+        "ev-form-description",
+        "C-04"
+      ],
+      "confidence": 0.6,
+      "needs_human_review": true,
+      "status": "needs_human_review",
+      "explanation": "Collision damage is covered and the incident date is inside the policy period. [ev-form-incident-type, ev-form-incident-date, ev-policy-coverage, ev-policy-validity, C-01] Dates, amounts or damage contradict each other; these risk indicators require a review. [ev-pdf-estimate-date, ev-form-incident-date, ev-form-claimed-amount, ev-pdf-estimate-amount, ev-image-01, ev-form-description, C-04]",
+      "checks": {
+        "decision": true,
+        "route": true,
+        "risk": true,
+        "citations": true
+      },
+      "latency_ms": 57,
+      "cost_usd": 0.0
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "decision": "not_covered",
+      "route": "automatic",
+      "fraud_score": 0.12,
+      "fraud_risk": "low",
+      "fraud_signals": [],
+      "eligible_amount_eur": 0.0,
+      "citations": [
+        "ev-form-incident-type",
+        "ev-form-description",
+        "C-02",
+        "ev-policy-coverage"
+      ],
+      "confidence": 0.95,
+      "needs_human_review": false,
+      "status": "ok",
+      "explanation": "Mechanical failure without a collision is excluded. [ev-form-incident-type, ev-form-description, C-02] The policy does not include collision damage coverage. [ev-policy-coverage, C-02]",
+      "checks": {
+        "decision": true,
+        "route": true,
+        "risk": true,
+        "citations": true
+      },
+      "latency_ms": 59,
+      "cost_usd": 0.0
+    }
+  ]
+}

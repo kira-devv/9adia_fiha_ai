@@ -1,0 +1,17 @@
+{
+  "case_id": "EV-0008",
+  "scenario": "claimed_lower",
+  "form": {
+    "policy_id": "POL-EV-0008",
+    "incident_date": "2026-03-20",
+    "incident_type": "collision",
+    "description": "Lateral impact while parking.",
+    "claimed_amount_eur": 1840,
+    "language": "en"
+  },
+  "attachments": [
+    "photo-1.svg",
+    "estimate.txt"
+  ],
+  "prior_claim": false
+}

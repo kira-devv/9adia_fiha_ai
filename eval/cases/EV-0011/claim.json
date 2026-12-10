@@ -1,0 +1,16 @@
+{
+  "case_id": "EV-0011",
+  "scenario": "glass",
+  "form": {
+    "policy_id": "POL-EV-0011",
+    "incident_date": "2026-04-11",
+    "incident_type": "glass",
+    "description": "Windshield broken on the road.",
+    "claimed_amount_eur": 1600,
+    "language": "en"
+  },
+  "attachments": [
+    "estimate.txt"
+  ],
+  "prior_claim": false
+}

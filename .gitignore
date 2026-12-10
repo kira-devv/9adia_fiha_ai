@@ -3,11 +3,39 @@
 !.env.example
 __pycache__/
 .pytest_cache/
+.ruff_cache/
 .next/
 node_modules/
+dist/
+.venv/
+venv/
+database/raw/
 data/raw/
 *.log
+*.db
+*.db-journal
 participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+
+# local runtime data (uploads, sqlite, llm cache)
+/database/storage/
+/var/
+backend/var/
+
+# downloaded datasets: never commit
+database/vehide/*
+!database/vehide/README.md
+database/fraud/*
+.kaggle/
+kaggle.json
+*.tsbuildinfo
+
+# eval bench: labels are regenerated from the seed (eval/gen_cases.py); pycache
+eval/labels.jsonl
+eval/__pycache__/
+eval/cases_hard/
+
+# Windows download markers
+*:Zone.Identifier

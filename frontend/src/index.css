@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "./design/tokens.css";
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply font-sans text-navy antialiased;
+  overflow-x: clip; /* the hero scene bleeds to the viewport edge */
+  background:
+    radial-gradient(1100px 520px at 105% -5%, #d9e5fd 0%, transparent 62%),
+    radial-gradient(900px 600px at -15% 115%, #e2ebff 0%, transparent 60%),
+    linear-gradient(180deg, #f8faff 0%, #eef3ff 100%);
+}
+
+/* keyboard focus always visible */
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-royal) 55%, transparent); outline-offset: 2px; border-radius: 10px; }
+
+@utility card { @apply rounded-[var(--radius-card)] bg-white/90 shadow-[var(--shadow-card)] ring-1 ring-line/70 backdrop-blur-sm; }
+@utility card-tint { @apply rounded-[var(--radius-card)] bg-sky-tint/80 ring-1 ring-line/60; }
+@utility chip { @apply inline-flex items-center gap-2 rounded-full bg-sky-chip px-4 py-2 text-sm font-medium text-navy; }
+@utility chip-outline { @apply inline-flex items-center gap-2 rounded-full border border-royal/60 bg-white px-4 py-2 text-sm font-medium text-navy transition hover:border-royal hover:bg-sky-tint disabled:cursor-not-allowed disabled:opacity-50; }
+@utility chip-source { @apply inline-flex items-center gap-1.5 rounded-full bg-sky-chip px-3.5 py-1.5 text-small font-medium text-royal ring-1 ring-transparent transition hover:ring-royal/40; }
+@utility btn { @apply inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-deep px-8 py-3.5 text-[17px] text-white shadow-[var(--shadow-float)] hover:bg-deep-hover; }
+@utility btn-secondary { @apply btn border border-royal/50 bg-white px-5 py-2.5 text-body text-navy hover:border-royal hover:bg-sky-tint; }
+@utility btn-ghost { @apply btn px-3 py-2 text-royal hover:bg-sky-tint; }
+@utility btn-outline { @apply btn-secondary; }
+@utility input { @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-body text-navy placeholder:text-slate-500 focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/20; }
+@utility label { @apply mb-1.5 block text-sm font-semibold text-navy; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

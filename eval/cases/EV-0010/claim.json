@@ -1,0 +1,17 @@
+{
+  "case_id": "EV-0010",
+  "scenario": "unreadable_estimate",
+  "form": {
+    "policy_id": "POL-EV-0010",
+    "incident_date": "2026-08-02",
+    "incident_type": "collision",
+    "description": "I reversed into a post in a car park.",
+    "claimed_amount_eur": 900,
+    "language": "en"
+  },
+  "attachments": [
+    "photo-1.svg",
+    "estimate.txt"
+  ],
+  "prior_claim": false
+}

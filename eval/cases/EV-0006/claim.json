@@ -1,0 +1,17 @@
+{
+  "case_id": "EV-0006",
+  "scenario": "clean_collision",
+  "form": {
+    "policy_id": "POL-EV-0006",
+    "incident_date": "2026-04-23",
+    "incident_type": "collision",
+    "description": "I reversed into a post in a car park.",
+    "claimed_amount_eur": 3400,
+    "language": "en"
+  },
+  "attachments": [
+    "photo-1.svg",
+    "estimate.txt"
+  ],
+  "prior_claim": false
+}

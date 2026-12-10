@@ -1,0 +1,17 @@
+{
+  "case_id": "EV-0004",
+  "scenario": "no_damage_photo",
+  "form": {
+    "policy_id": "POL-EV-0004",
+    "incident_date": "2026-02-18",
+    "incident_type": "collision",
+    "description": "Collision with a van on the road, minor speed.",
+    "claimed_amount_eur": 1900,
+    "language": "en"
+  },
+  "attachments": [
+    "photo-1.svg",
+    "estimate.txt"
+  ],
+  "prior_claim": false
+}

@@ -1,0 +1,6 @@
+SYNTHETIC DOCUMENT - REPAIR ESTIMATE
+Reference: DEV-0012
+Vehicle: fictional model VC-01
+Zone: rear: trunk and tailgate
+Total amount: 1100 EUR
+Estimate date: 2026-10-22
